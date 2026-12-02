@@ -1,4 +1,8 @@
-<?php require_once "templates/header.php" ?>
+<?php 
+require_once "templates/header.php";
+require_once "libs/movie.php";
+$movies = getMovies();
+?>
 
 <div class="container col-xxl-8 px-4 py-5">
     <div class="row flex-lg-row-reverse align-items-center g-5 py-5">
@@ -16,6 +20,7 @@
   <h2 class="pb-2 border-bottom">Sélection de films</h2>
 
   <div class="row">
+      <?php foreach ($movies as $index => $movie): ?>
         <div class="col-md-4 my-2">
             <div class="card w-100">
                 <img src="https://placehold.co/600x400?text=Exemple" class="card-img-top" alt="Exemple">
@@ -25,7 +30,7 @@
                 </div>
             </div>
     </div>
-
+    <?php endforeach ?>
   </div>
-
+</div>
 <?php require_once "templates/footer.php" ?>
