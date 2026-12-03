@@ -1,28 +1,15 @@
 <?php
-function getMovies():array
+function getMovies(PDO $pdo):array
 {
-    $movies = [
-        [
-            "title" => "Interstellar",
-            "summary" => "test",
-            "release_date" => "2014"
-        ],
-        [
-            "title" => "Avengers",
-            "summary" => "test",
-            "release_date" => "2012"
-        ],
-        [
-            "title" => "Intouchables",
-            "summary" => "test",
-            "release_date" => "2011"
-        ],
-    ];
+    $query = $pdo->prepare("SELECT * FROM movie");
+    $query->execute();
+    $movies = $query->fetchAll(PDO::FETCH_ASSOC);
+
     return $movies;
 }
 
-function getMovieByIndex($index):array
+function getMovieByIndex(PDO $pdo, int $index):array 
 {
-    $movies = getMovies();
+    $movies = getMovies($pdo);
     return $movies[$index] ?? null;
 }

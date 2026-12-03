@@ -2,7 +2,7 @@
 require_once "libs/pdo.php"; 
 require_once "templates/header.php";
 require_once "libs/movie.php";
-$movies = getMovies();
+$movies = getMovies($pdo);
 ?>
 
 <div class="container col-xxl-8 px-4 py-5">
