@@ -26,7 +26,7 @@ $movies = getMovies();
                 <img src="https://placehold.co/600x400?text=Exemple" class="card-img-top" alt="Exemple">
                 <div class="card-body">
                     <h5 class="card-title">Titre</h5>
-                    <a href="#" class="btn btn-primary">Voir la fiche</a>
+                    <a href="movie_details.php?id=<?= $index ?>" class="btn btn-primary">Voir la fiche</a>
                 </div>
             </div>
         </div>
