@@ -20,7 +20,7 @@ $movies = getMovies();
   <h2 class="pb-2 border-bottom">Sélection de films</h2>
 
   <div class="row">
-      <?php foreach ($movies as $index => $movie): ?>
+      <?php foreach ($movies as $index => $movie) {?>
         <div class="col-md-4 my-2">
             <div class="card w-100">
                 <img src="https://placehold.co/600x400?text=Exemple" class="card-img-top" alt="Exemple">
@@ -29,8 +29,8 @@ $movies = getMovies();
                     <a href="#" class="btn btn-primary">Voir la fiche</a>
                 </div>
             </div>
-    </div>
-    <?php endforeach ?>
+        </div>
+    <?php } ?>
   </div>
 </div>
 <?php require_once "templates/footer.php" ?>
