@@ -26,7 +26,7 @@ $movies = getMovies($pdo);
                 <img src="https://placehold.co/600x400?text=Exemple" class="card-img-top" alt="Exemple">
                 <div class="card-body">
                     <h5 class="card-title"><?=  $movie["title"] ?></h5>
-                    <a href="movie_detail.php?id=<?= $index ?>" class="btn btn-primary">Voir la fiche</a>
+                    <a href="movie_detail.php?id=<?= $movie["id"] ?>" class="btn btn-primary">Voir la fiche</a>
                 </div>
             </div>
         </div>
