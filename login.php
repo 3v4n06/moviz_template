@@ -6,13 +6,19 @@ require_once "templates/header.php";
 if (isset($_POST["email"]) && isset($_POST["password"])) {
     $isAllowed = loginUser($pdo, $_POST["email"], $_POST["password"]);
 
-    var_dump($isAllowed);
+    if ($isAllowed) {
+        header("Location: index.php");
+    }
 }
-
 ?>
 
 
 <div class="container">
+    <?php if (isset($isAllowed) && !$isAllowed): ?>
+        <div class="alert alert-danger" role="alert">
+            Email ou mot de passe incorrect
+        </div> 
+    <?php endif ?>
     <form method="post" class="">
         <div class="form-floating mb-3"> <input name="email" type="email" class="form-control rounded-3" id="floatingInput" placeholder="name@example.com"> <label for="floatingInput">Email address</label> </div>
         <div class="form-floating mb-3"> <input name="password" type="password" class="form-control rounded-3" id="floatingPassword" placeholder="Password"> <label for="floatingPassword">Password</label> </div>

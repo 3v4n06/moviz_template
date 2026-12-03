@@ -1,4 +1,5 @@
 <?php
+
 function getMovies(PDO $pdo):array
 {
     $query = $pdo->prepare("SELECT * FROM movie");

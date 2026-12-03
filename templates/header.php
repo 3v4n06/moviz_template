@@ -32,8 +32,12 @@ session_start();
       </form>
 
       <div class="col-md-3 text-end">
-        <a href="login.php" class="btn btn-outline-primary me-2">Se connecter</a>
-        <a href="register.php" class="btn btn-primary">S'inscrire</a>
+        <?php if (isset($_SESSION["nickname"])): ?>
+          <a href="logout.php" class="btn btn-outline-primary me-2">Se déconnecter</a>
+        <?php else: ?>
+          <a href="login.php" class="btn btn-outline-primary me-2">Se connecter</a>
+          <a href="register.php" class="btn btn-primary">S'inscrire</a>
+        <?php endif ?>
       </div>
     </header>
   </div>
