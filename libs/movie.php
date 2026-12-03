@@ -13,7 +13,7 @@ function getMovieById(PDO $pdo, int $id):array
     $query = $pdo->prepare("SELECT * FROM movie WHERE id = :id");
     $query->bindValue(":id", $id, PDO::PARAM_INT);
     $query->execute();
-    $movie = $query->fetch(PDO::FETCH_ASSOC) ?: null;
-    
+    $movie = $query->fetch(PDO::FETCH_ASSOC);
+
     return $movie;
 }
