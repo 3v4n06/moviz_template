@@ -1,6 +1,6 @@
 <?php
+require_once 'templates/header.php';
 require_once 'libs/movie.php';
-require_once 'header.php';
 
 if (isset($_GET["id"])) {
     $movie = getMovieByIndex($_GET["id"]);
@@ -19,4 +19,4 @@ if (isset($_GET["id"])) {
 
 <a href="index.php">Retour à la liste</a>
 
-<?php require_once 'footer.php'; ?>
+<?php require_once 'templates/footer.php'; ?>

@@ -24,5 +24,5 @@ function getMovies():array
 function getMovieByIndex($index):array
 {
     $movies = getMovies();
-    return $movies[$index];
+    return $movies[$index] ?? null;
 }
