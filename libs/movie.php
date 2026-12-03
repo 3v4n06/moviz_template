@@ -8,8 +8,12 @@ function getMovies(PDO $pdo):array
     return $movies;
 }
 
-function getMovieByIndex(PDO $pdo, int $index):array 
+function getMovieById(PDO $pdo, int $id):array 
 {
-    $movies = getMovies($pdo);
-    return $movies[$index] ?? null;
+    $query = $pdo->prepare("SELECT * FROM movie WHERE id = :id");
+    $query->bindValue(":id", $id, PDO::PARAM_INT);
+    $query->execute();
+    $movie = $query->fetch(PDO::FETCH_ASSOC) ?: null;
+    
+    return $movie;
 }
