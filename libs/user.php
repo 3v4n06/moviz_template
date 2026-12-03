@@ -8,9 +8,11 @@ function loginUser(PDO $pdo, string $email, string $password):bool
 
     $user = $query->fetch(PDO::FETCH_ASSOC);
 
-    if ($user) {
-        return True;
+    if ($user && password_verify($password, $user["password"])) {
+        session_regenerate_id(true);
+        $_SESSION["nickname"] = $user["nickname"];
+        return true;
     } else {
-        return False;
-    }    
+        return false;
+    }
 }
